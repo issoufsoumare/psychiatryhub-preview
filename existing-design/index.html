@@ -1830,15 +1830,15 @@
 
     <div class="credentials-bar" id="about">
       <div class="container credentials-grid">
-        <div class="cred-item reveal">
+        <div class="cred-item">
           <span class="cred-kicker">Practitioner</span>
           <span class="cred-value">Dr Muhammed Sheik &mdash; Medical Practitioner with a Special Interest in Psychiatry</span>
         </div>
-        <div class="cred-item reveal delay-1">
+        <div class="cred-item">
           <span class="cred-kicker">Qualifications</span>
           <span class="cred-value">MBChB (Stellenbosch) · FC Psych (SA) · MMed (Wits)</span>
         </div>
-        <div class="cred-item reveal delay-2">
+        <div class="cred-item">
           <span class="cred-kicker">Consultation Access</span>
           <span class="cred-value">Telehealth across South Africa · Based in Johannesburg</span>
         </div>
@@ -2370,7 +2370,7 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.02, rootMargin: '0px 0px 40px 0px' });
         reveals.forEach(el => io.observe(el));
       } else {
         reveals.forEach(el => el.classList.add('is-visible'));
