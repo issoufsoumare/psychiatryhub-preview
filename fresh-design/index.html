@@ -9,6 +9,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="PsychiatryHub — Dr Muhammed Sheik (Fresh-Design Preview)">
   <meta property="og:description" content="Modern responsive telehealth homepage preview featuring Dr Sheik's authentic emblem and tailored PracProof, Bob Pay, and Google Meet workflow.">
+  <meta property="og:image" content="https://issoufsoumare.github.io/psychiatryhub-preview/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://issoufsoumare.github.io/psychiatryhub-preview/assets/og-preview.png">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +35,7 @@
       --teal: #0F766E;
       --teal-bright: #199B90;
       --teal-dark: #0B5C56;
-      --gold: #B98E34;
+      --gold: #876214;
       --gold-soft: #FBF5E6;
       --crisis: #881C1C;
       --border: #D9E4E0;
@@ -84,6 +89,19 @@
       margin-inline: auto;
       padding-inline: clamp(20px, 5vw, 44px);
     }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--teal);
+      color: #ffffff;
+      padding: 10px 16px;
+      z-index: 300;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; top: 12px; }
 
     /* ================= GLOW & BEAM BORDERS ================= */
     .glow-card {
@@ -381,12 +399,64 @@
     .service-card h3 { font-size: 20px; color: var(--ink); }
     .service-card p { font-size: 14.3px; color: var(--ink-soft); }
 
-    .conditions-strip {
-      margin-top: 28px; padding: 18px 22px; border-radius: var(--radius);
-      background: var(--surface-sage); border: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 14.2px; color: var(--ink-soft);
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
     }
-    .conditions-strip strong { color: var(--ink); font-weight: 600; }
+
+    .cond-card {
+      background: var(--surface-mist);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .cond-card.open {
+      background: #ffffff;
+      border-color: rgba(15, 118, 110, 0.42);
+      box-shadow: inset 3px 0 0 var(--teal), var(--shadow-sm);
+    }
+
+    .cond-btn {
+      width: 100%;
+      margin: 0;
+      padding: 18px 20px;
+      background: transparent;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .cond-btn strong { display: block; font-family: var(--font-serif); font-size: 19px; font-weight: 500; color: var(--ink); }
+    .cond-btn span { display: block; font-size: 13.5px; color: var(--ink-soft); margin-top: 3px; }
+    .cond-chev { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-sage); color: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.25s var(--ease), background-color 0.2s ease, color 0.2s ease; }
+    .cond-card.open .cond-chev { transform: rotate(180deg); background: var(--teal); color: #ffffff; }
+    .cond-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease); }
+    .cond-card.open .cond-panel { grid-template-rows: 1fr; }
+    .cond-panel-inner { overflow: hidden; }
+    .cond-body { padding: 0 20px 18px; font-size: 13.8px; color: var(--ink-soft); line-height: 1.62; }
+    .cond-link { display: inline-block; margin-top: 9px; font-size: 13.2px; font-weight: 600; color: var(--teal); text-decoration: none; }
+    .cond-link:hover { text-decoration: underline; }
+
+    .prep-banner {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      background: #ffffff;
+      border: 1px solid #E5DEC9;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+      font-size: 13.6px;
+      color: var(--ink-soft);
+    }
+    .prep-banner strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
 
     .steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
     .step-card { background: #ffffff; border-radius: var(--radius); padding: 26px; }
@@ -439,6 +509,91 @@
     .form-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .form-header h2 { font-size: 26px; }
     .tag-preview { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--surface-sage); color: var(--teal); border: 1px solid rgba(15, 118, 110, 0.18); }
+
+    .privacy-guard {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-mist);
+      border: 1px solid var(--border);
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .privacy-guard svg { color: var(--teal); flex-shrink: 0; margin-top: 1px; }
+    .privacy-guard strong { color: var(--ink); }
+
+    .receipt-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+    .receipt-step { padding: 8px 10px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); font-size: 11.8px; line-height: 1.4; color: var(--ink-soft); }
+    .receipt-step.done { border-color: rgba(15, 118, 110, 0.45); color: var(--teal-dark); font-weight: 600; }
+
+    .consent-tags {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .consent-tag {
+      background: var(--surface-mist);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .consent-tag:hover { border-color: var(--teal); color: var(--teal); background: #ffffff; }
+
+    .legal-modal-backdrop {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(19, 42, 38, 0.54); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .legal-modal-backdrop.open { opacity: 1; visibility: visible; }
+    .legal-modal {
+      width: 100%; max-width: 540px; background: #ffffff;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px 28px 24px; box-shadow: 0 28px 64px -16px rgba(19, 42, 38, 0.32);
+      transform: translateY(10px) scale(0.98); transition: transform 0.28s var(--ease);
+    }
+    .legal-modal-backdrop.open .legal-modal { transform: translateY(0) scale(1); }
+    .legal-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .legal-modal-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+    .legal-modal h3 { font-size: 24px; color: var(--ink); }
+    .legal-close {
+      width: 38px; height: 38px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-mist); color: var(--ink); font-size: 20px; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .legal-close:hover { border-color: var(--teal); color: var(--teal); }
+    .legal-modal p { font-size: 14.4px; color: var(--ink-soft); line-height: 1.66; margin-bottom: 12px; }
+    .legal-modal ul { margin: 0 0 14px; padding-left: 18px; font-size: 14px; color: var(--ink-soft); line-height: 1.65; }
+    .legal-modal li { margin-bottom: 5px; }
+    .legal-modal-foot { padding-top: 12px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-soft); }
+
+    .mobile-sticky-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); box-shadow: 0 -8px 26px rgba(19, 42, 38, 0.12);
+      gap: 10px; transform: translateY(110%); transition: transform 0.3s var(--ease);
+    }
+    .mobile-sticky-bar.visible { transform: translateY(0); }
+    .mobile-sticky-bar a {
+      flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); font-size: 13.8px; font-weight: 600; text-decoration: none;
+    }
+    .msb-primary { background: var(--teal); color: #ffffff; }
+    .msb-wa { background: var(--surface-sage); color: var(--teal-dark); border: 1px solid rgba(15, 118, 110, 0.3); }
 
     /* Animated input borders */
     .field { margin-bottom: 15px; }
@@ -524,7 +679,12 @@
       :root { --header-h: 68px; }
       .desktop-nav { display: none; }
       .menu-toggle { display: inline-flex; }
-      .hero-grid, .split-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .hero-grid, .split-grid, .faq-grid, .conditions-grid, .prep-banner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    }
+
+    @media (max-width: 640px) {
+      .mobile-sticky-bar { display: flex; }
+      .site-footer { padding-bottom: 84px; }
     }
 
     @media (max-width: 560px) {
@@ -533,6 +693,8 @@
       .logo-sub { font-size: 7.8px; letter-spacing: 0.12em; }
       .cta-row { flex-direction: column; align-items: stretch; }
       .cta-row .btn { width: 100%; }
+      .slot-chip { min-height: 40px; display: inline-flex; align-items: center; }
+      .receipt-steps { grid-template-columns: minmax(0, 1fr); }
       .services-grid, .steps-grid { grid-template-columns: minmax(0, 1fr); }
       .practitioner-card, .form-card, .info-panel { padding: 24px 20px; }
       .hours-list li { flex-direction: column; gap: 2px; }
@@ -545,6 +707,7 @@
   </style>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-bar"></div></div>
   <div class="drawer-backdrop" id="fresh-backdrop"></div>
 
@@ -584,7 +747,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -669,9 +832,50 @@
           </article>
         </div>
 
-        <div class="conditions-strip reveal">
-          <strong>Areas of care:</strong>
-          <span>Depression &middot; Anxiety &amp; Panic Disorders &middot; Bipolar Disorder &middot; Stress &amp; Mood-Related Conditions</span>
+        <div class="conditions-grid">
+          <div class="cond-card glow-card open reveal">
+            <button class="cond-btn" type="button" aria-expanded="true">
+              <div><strong>Depression</strong><span>Persistent low mood, loss of interest, sleep &amp; energy changes</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
+              Careful psychiatric assessment and evidence-based treatment planning tailored to your pace and daily life.
+              <br><a class="cond-link" href="#request" data-pick-service="Initial assessment">Request initial assessment &rarr;</a>
+            </div></div></div>
+          </div>
+
+          <div class="cond-card glow-card reveal delay-1">
+            <button class="cond-btn" type="button" aria-expanded="false">
+              <div><strong>Anxiety &amp; Panic Disorders</strong><span>Generalised anxiety, panic episodes, avoidance &amp; OCD</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
+              Clear diagnostic guidance and measured psychiatric care aimed at restoring calm and day-to-day stability.
+              <br><a class="cond-link" href="#request" data-pick-service="Initial assessment">Request assessment &rarr;</a>
+            </div></div></div>
+          </div>
+
+          <div class="cond-card glow-card reveal delay-2">
+            <button class="cond-btn" type="button" aria-expanded="false">
+              <div><strong>Bipolar Disorder</strong><span>Diagnostic clarity, mood stabilisation &amp; long-term care</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
+              Structured mood-stabilising care and consistent telehealth follow-up to support sustainable balance.
+              <br><a class="cond-link" href="#request" data-pick-service="Follow-up consultation">Request consultation &rarr;</a>
+            </div></div></div>
+          </div>
+
+          <div class="cond-card glow-card reveal delay-3">
+            <button class="cond-btn" type="button" aria-expanded="false">
+              <div><strong>Medication Review &amp; Continuity</strong><span>Treatment optimisation &amp; script renewals for existing patients</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
+              Focused review of medication effectiveness, tolerability, and script continuity for established patients.
+              <br><a class="cond-link" href="#request" data-pick-service="Medication review / script renewal">Request review / renewal &rarr;</a>
+            </div></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -705,6 +909,12 @@
             <h3>Meet by Video</h3>
             <p>Once payment is confirmed, your private Google Meet link is emailed to you ahead of your consultation.</p>
           </div>
+        </div>
+
+        <div class="prep-banner reveal" aria-label="Preparing for telehealth">
+          <div><strong>Private, quiet space</strong>Join comfortably from phone, tablet, or laptop anywhere in South Africa.</div>
+          <div><strong>Simple Google Meet link</strong>Emailed directly once payment clears &mdash; no desktop app install required.</div>
+          <div><strong>Unhurried sessions</strong>10-minute buffer between appointments keeps consultations punctual and calm.</div>
         </div>
       </div>
     </section>
@@ -796,6 +1006,10 @@
             <h2>Request an Appointment</h2>
             <span class="tag-preview">Interactive Preview</span>
           </div>
+          <div class="privacy-guard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            <span><strong>Confidentiality first:</strong> Basic contact details only &mdash; please do not share clinical history or sensitive medical notes here.</span>
+          </div>
 
           <form id="fresh-preview-form" aria-label="Appointment request preview form">
             <div class="field">
@@ -834,12 +1048,23 @@
             <div class="preview-confirmation" id="fresh-confirmation" role="status" aria-live="polite">
               <strong>&check; Request received (preview simulation)</strong>
               <div class="receipt-meta" id="fresh-meta"></div>
-              In the live site, availability is confirmed personally in PracProof, your Bob Pay link is sent with the consultation fee (slot held up to 2 hours), and your private Google Meet link is emailed once payment clears. <em>No data was sent or stored.</em>
+              <div class="receipt-steps" aria-label="Booking workflow stages">
+                <div class="receipt-step done">1. Request logged &check;</div>
+                <div class="receipt-step">2. PracProof check &amp; Bob Pay link (2h hold)</div>
+                <div class="receipt-step">3. Google Meet link emailed</div>
+              </div>
+              <em>Preview simulation only &mdash; no personal data was transmitted or stored.</em>
               <div><button type="button" class="reset-btn" id="fresh-reset">Reset preview</button></div>
             </div>
             <p class="form-note">
-              Basic contact details only &mdash; no clinical history. Requests are confirmed personally against PracProof before payment.
+              Consultation fees are shared during confirmation before payment. Click any compliance page below to preview what is included at launch:
             </p>
+            <div class="consent-tags" aria-label="Compliance and consent pages included at launch">
+              <button type="button" class="consent-tag" data-legal="popi">POPIA Consent</button>
+              <button type="button" class="consent-tag" data-legal="telehealth">Telehealth Consent</button>
+              <button type="button" class="consent-tag" data-legal="indemnity">Indemnity &amp; Liability</button>
+              <button type="button" class="consent-tag" data-legal="privacy">Privacy Policy</button>
+            </div>
           </form>
         </div>
       </div>
@@ -863,10 +1088,34 @@
       </div>
       <div>
         <div>&copy; 2027 Dr Muhammed Sheik · psychiatryhub.org</div>
+        <div class="footer-sub">
+          <a href="#request" data-legal="popi">POPIA Consent</a> &middot; <a href="#request" data-legal="telehealth">Telehealth Consent</a> &middot; <a href="#request" data-legal="privacy">Privacy Policy</a>
+        </div>
         <div class="footer-sub">Design preview only. Not an emergency service: in a crisis call <a href="tel:112">112</a> or SADAG <a href="tel:0800567567">0800 567 567</a>.</div>
       </div>
     </div>
   </footer>
+
+  <div class="mobile-sticky-bar" id="fresh-msb" aria-label="Quick actions">
+    <a class="msb-primary" href="#request">Request Slot</a>
+    <a class="msb-wa" href="https://wa.me/27670981706" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+
+  <div class="legal-modal-backdrop" id="fresh-legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fresh-legal-title" aria-hidden="true">
+    <div class="legal-modal">
+      <div class="legal-modal-head">
+        <div>
+          <div class="legal-modal-kicker">Launch Compliance Preview</div>
+          <h3 id="fresh-legal-title">POPIA Consent</h3>
+        </div>
+        <button type="button" class="legal-close" id="fresh-legal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="fresh-legal-body"></div>
+      <div class="legal-modal-foot">
+        Preview summary for design review &mdash; final clinician-approved legal text will be published on psychiatryhub.org at launch.
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -986,6 +1235,79 @@
         chips.forEach(c => c.classList.remove('active'));
         conf.classList.remove('visible');
       });
+
+      /* Condition accordions + pre-select service */
+      document.querySelectorAll('.cond-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.cond-card');
+          const wasOpen = card.classList.contains('open');
+          document.querySelectorAll('.cond-card').forEach(c => {
+            c.classList.remove('open');
+            c.querySelector('.cond-btn').setAttribute('aria-expanded', 'false');
+          });
+          if (!wasOpen) { card.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+      });
+
+      const svcSel = document.getElementById('fr-service');
+      document.querySelectorAll('[data-pick-service]').forEach(link => {
+        link.addEventListener('click', () => {
+          const v = link.dataset.pickService;
+          for (const opt of svcSel.options) { if (opt.text === v) { svcSel.value = opt.value; break; } }
+        });
+      });
+
+      /* Mobile quick-action bar */
+      const heroSec = document.querySelector('.hero');
+      const msb = document.getElementById('fresh-msb');
+      const reqEl = document.getElementById('request');
+      function updateMsb() {
+        if (!msb || !heroSec) return;
+        const past = heroSec.getBoundingClientRect().bottom < 80;
+        const atForm = reqEl && reqEl.getBoundingClientRect().top < window.innerHeight * 0.65 && reqEl.getBoundingClientRect().bottom > 120;
+        msb.classList.toggle('visible', past && !atForm);
+      }
+      window.addEventListener('scroll', updateMsb, { passive: true });
+      updateMsb();
+
+      /* POPIA & Compliance Preview Modal */
+      const legalDocs = {
+        popi: {
+          title: 'POPI Act (POPIA) Consent',
+          html: '<p>Explains how personal and health information is lawfully processed, stored, and safeguarded under South Africa&rsquo;s Protection of Personal Information Act (POPIA).</p><ul><li>Covers purpose of processing for psychiatric care and practice administration (PracProof).</li><li>Confirms strict confidentiality and restricted third-party disclosure.</li><li>Completed securely upon booking confirmation &mdash; never collected via public web forms.</li></ul>'
+        },
+        telehealth: {
+          title: 'Telehealth Informed Consent',
+          html: '<p>Outlines the clinical scope, privacy safeguards, and patient responsibilities for online video consultations via Google Meet across South Africa.</p><ul><li>Confirms telehealth is for scheduled consultations, not acute medical emergencies.</li><li>Details technical guidance (private space, stable connection, backup communication).</li><li>Confirms cancellation terms (&gt;48h full refund, 24&ndash;48h 50%, &lt;24h/no-show non-refundable).</li></ul>'
+        },
+        indemnity: {
+          title: 'Indemnity & Practice Terms',
+          html: '<p>Clarifies informational boundaries of psychiatryhub.org, appointment booking rules, payment hold timelines, and professional limitations.</p><ul><li>Website content is informational and does not establish a doctor&ndash;patient relationship until consultation.</li><li>Slot holds expire after 2 hours if Bob Pay payment is not completed.</li><li>Emergency signposting to 112 and SADAG helplines.</li></ul>'
+        },
+        privacy: {
+          title: 'Website Privacy Policy',
+          html: '<p>Explains minimal data handling on psychiatryhub.org.</p><ul><li>Zero invasive ad trackers or behavioural retargeting pixels.</li><li>Appointment requests collect basic contact details only &mdash; no clinical history.</li><li>Clear contact details (info@psychiatryhub.org) for any data access or deletion request.</li></ul>'
+        }
+      };
+
+      const lb = document.getElementById('fresh-legal-backdrop');
+      const lt = document.getElementById('fresh-legal-title');
+      const lbody = document.getElementById('fresh-legal-body');
+      const lc = document.getElementById('fresh-legal-close');
+
+      function openLegal(k) {
+        const d = legalDocs[k]; if (!d) return;
+        lt.textContent = d.title; lbody.innerHTML = d.html;
+        lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lc.focus();
+      }
+      function closeLegal() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
+
+      document.querySelectorAll('[data-legal]').forEach(el => {
+        el.addEventListener('click', e => { e.preventDefault(); openLegal(el.dataset.legal); });
+      });
+      lc.addEventListener('click', closeLegal);
+      lb.addEventListener('click', e => { if (e.target === lb) closeLegal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLegal(); });
     })();
   </script>
 </body>
