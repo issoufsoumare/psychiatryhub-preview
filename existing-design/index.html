@@ -2190,7 +2190,7 @@
           </div>
         </div>
 
-        <div class="request-card beam-card reveal delay-1" id="forms">
+        <div class="request-card beam-card" id="forms">
           <div class="form-head">
             <h3>Appointment Request</h3>
             <span class="preview-pill">Interactive Preview</span>
@@ -2418,9 +2418,20 @@
         });
       }
 
-      /* Scroll-reveal observer + Path timeline connector draw */
-      const reveals = document.querySelectorAll('.reveal');
+      /* Scroll-reveal observer + Path timeline connector draw (instant reveal on hash jump / fast scroll) */
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
       const pathGrid = document.getElementById('path-grid');
+      function revealInView() {
+        const limit = window.innerHeight + 160;
+        reveals.forEach(el => {
+          if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= limit) {
+            el.classList.add('is-visible');
+          }
+        });
+        if (pathGrid && pathGrid.getBoundingClientRect().top <= limit) {
+          pathGrid.classList.add('line-drawn');
+        }
+      }
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
@@ -2430,13 +2441,16 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.02, rootMargin: '0px 0px 40px 0px' });
+        }, { threshold: 0.01, rootMargin: '160px 0px 160px 0px' });
         reveals.forEach(el => io.observe(el));
         if (pathGrid) io.observe(pathGrid);
       } else {
         reveals.forEach(el => el.classList.add('is-visible'));
         if (pathGrid) pathGrid.classList.add('line-drawn');
       }
+      window.addEventListener('hashchange', revealInView);
+      window.addEventListener('scroll', revealInView, { passive: true });
+      revealInView();
 
       /* Condition accordions */
       document.querySelectorAll('.condition-trigger').forEach(btn => {

@@ -791,7 +791,7 @@
           </div>
         </div>
 
-        <div class="form-card beam-card reveal delay-1" id="request">
+        <div class="form-card beam-card" id="request">
           <div class="form-header">
             <h2>Request an Appointment</h2>
             <span class="tag-preview">Interactive Preview</span>
@@ -911,17 +911,28 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      const reveals = document.querySelectorAll('.reveal');
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
+      function revealInView() {
+        const limit = window.innerHeight + 160;
+        reveals.forEach(el => {
+          if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= limit) {
+            el.classList.add('is-visible');
+          }
+        });
+      }
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
           });
-        }, { threshold: 0.02, rootMargin: '0px 0px 40px 0px' });
+        }, { threshold: 0.01, rootMargin: '160px 0px 160px 0px' });
         reveals.forEach(el => io.observe(el));
       } else {
         reveals.forEach(el => el.classList.add('is-visible'));
       }
+      window.addEventListener('hashchange', revealInView);
+      window.addEventListener('scroll', revealInView, { passive: true });
+      revealInView();
 
       document.querySelectorAll('.faq-btn').forEach(btn => {
         btn.addEventListener('click', () => {
