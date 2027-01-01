@@ -53,9 +53,9 @@
 
     .container {
       width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 24px;
+      max-width: 1080px;
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 44px);
     }
 
     header {
@@ -125,21 +125,44 @@
     }
 
     .option-card {
+      position: relative;
+      isolation: isolate;
+      --mx: 50%;
+      --my: 50%;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 14px 36px -14px rgba(21, 27, 23, 0.12);
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.25s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 14px 36px -14px rgba(21, 27, 23, 0.12);
+      transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease), border-color 0.25s ease;
+    }
+
+    .option-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(200, 166, 75, 0.85), rgba(61, 90, 71, 0.4) 55%, transparent 78%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 3;
     }
 
     .option-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 24px 50px -16px rgba(21, 27, 23, 0.18);
-      border-color: rgba(61, 90, 71, 0.36);
+      border-color: rgba(200, 166, 75, 0.55);
     }
+
+    .option-card:hover::before { opacity: 1; }
 
     .swatch-bar {
       padding: 26px 28px;
@@ -355,5 +378,16 @@
       Staging preview only (not indexed by search engines) &middot; Ready to build on Hostinger for psychiatryhub.org upon approval.
     </div>
   </footer>
+  <script>
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+  </script>
 </body>
 </html>
