@@ -307,9 +307,9 @@
 
     .live-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255, 255, 255, 0.9); border: 1px solid #D5E4DF; color: var(--teal-dark);
+      background: rgba(255, 255, 255, 0.94); border: 1.25px solid rgba(15, 118, 110, 0.3); color: var(--teal-dark);
       border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 600;
-      letter-spacing: 0.03em; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(19, 42, 38, 0.05);
+      letter-spacing: 0.03em; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(19, 42, 38, 0.06);
     }
 
     .pulse-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #10B981; flex-shrink: 0; }
@@ -342,8 +342,20 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(15, 118, 110, 0.62); }
     .btn-primary:hover::before { transform: translateX(125%); }
 
-    .btn-ghost { background: linear-gradient(180deg, #22B859 0%, #199B49 100%); color: #ffffff; border: 1.5px solid transparent; box-shadow: 0 8px 22px -6px rgba(25, 155, 73, 0.42); }
-    .btn-ghost:hover { background: linear-gradient(180deg, #1DA850 0%, #14863E 100%); color: #ffffff; transform: translateY(-2px); box-shadow: 0 12px 26px -6px rgba(25, 155, 73, 0.54); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-dark);
+      border: 1.5px solid rgba(15, 118, 110, 0.48);
+      box-shadow: 0 4px 14px -6px rgba(19, 42, 38, 0.12);
+    }
+    .btn-ghost svg { color: #199B49; }
+    .btn-ghost:hover {
+      background: #ffffff;
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(15, 118, 110, 0.24);
+    }
 
     .hero-note { font-size: 13.5px; color: var(--ink-soft); }
 
@@ -366,7 +378,18 @@
     .card-name { font-family: var(--font-serif); font-size: 27px; color: var(--ink); line-height: 1.1; }
     .card-role { font-size: 14.8px; color: var(--ink-soft); margin-bottom: 18px; }
     .card-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .chip { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 500; color: var(--ink); background: var(--surface-sage); border: 1px solid rgba(15, 118, 110, 0.12); padding: 6px 12px; border-radius: 999px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface-sage);
+      border: 1.25px solid rgba(15, 118, 110, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
     .card-footnote { font-size: 12.8px; color: var(--ink-soft); padding-top: 14px; border-top: 1px solid var(--border); }
 
     /* ================= SECTIONS ================= */
@@ -437,9 +460,29 @@
     }
 
     .cond-btn strong { display: block; font-family: var(--font-serif); font-size: 19px; font-weight: 500; color: var(--ink); }
-    .cond-btn span { display: block; font-size: 13.5px; color: var(--ink-soft); margin-top: 3px; }
-    .cond-chev { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-sage); color: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.25s var(--ease), background-color 0.2s ease, color 0.2s ease; }
-    .cond-card.open .cond-chev { transform: rotate(180deg); background: var(--teal); color: #ffffff; }
+    .cond-btn .cond-sub { display: block; font-size: 13.5px; color: var(--ink-soft); margin-top: 3px; }
+    .cond-btn .cond-chev {
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--surface-sage);
+      border: 1.25px solid rgba(15, 118, 110, 0.28);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.28s var(--ease), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+    .cond-btn .cond-chev svg { display: block; margin: 0; }
+    .cond-card.open .cond-btn .cond-chev {
+      transform: rotate(180deg);
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
     .cond-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s var(--ease); }
     .cond-card.open .cond-panel { grid-template-rows: 1fr; }
     .cond-panel-inner { overflow: hidden; }
@@ -543,17 +586,18 @@
     }
     .consent-tag {
       background: var(--surface-mist);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 5px 10px;
+      border: 1.25px solid rgba(15, 118, 110, 0.36);
+      border-radius: 6px;
+      padding: 6px 11px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
-      color: var(--ink-soft);
+      color: var(--teal-dark);
       cursor: pointer;
+      box-shadow: 0 1px 2px rgba(19, 42, 38, 0.04);
       transition: all 0.2s ease;
     }
-    .consent-tag:hover { border-color: var(--teal); color: var(--teal); background: #ffffff; }
+    .consent-tag:hover { border-color: var(--teal); color: #ffffff; background: var(--teal); }
 
     .legal-modal-backdrop {
       position: fixed; inset: 0; z-index: 300;
@@ -636,8 +680,8 @@
 
     .slot-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }
     .slot-chip {
-      padding: 6px 12px; margin: 0; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-mist); color: var(--ink-soft); font-family: var(--font-sans);
+      padding: 7px 13px; margin: 0; border-radius: 999px; border: 1.25px solid rgba(15, 118, 110, 0.34);
+      background: var(--surface-mist); color: var(--teal-dark); font-family: var(--font-sans);
       font-size: 12.4px; font-weight: 500; cursor: pointer; transition: all 0.2s var(--ease);
     }
     .slot-chip:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
@@ -665,17 +709,80 @@
     .reset-btn { margin-top: 10px; padding: 6px 12px; border: 1px solid var(--teal); background: transparent; color: var(--teal); border-radius: 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .form-note { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
 
-    .site-footer { background: var(--ink); color: #D5E4DF; padding: 44px 0; font-size: 14px; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px 36px; }
-    .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .footer-brand img { height: 38px; width: auto; }
-    .site-footer a { color: #ffffff; text-underline-offset: 2px; }
-    .footer-sub { margin-top: 6px; font-size: 13px; color: rgba(213, 228, 223, 0.72); }
-    .footer-compare { display: inline-block; margin-top: 12px; color: #F1D282; font-weight: 600; text-decoration: none; }
+    .site-footer {
+      background: var(--ink);
+      color: rgba(213, 228, 223, 0.85);
+      padding: 62px 0 30px;
+      font-size: 14px;
+      border-top: 3px solid var(--teal);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr 1fr 1.2fr;
+      gap: 36px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img { height: 42px; width: auto; flex-shrink: 0; }
+    .footer-brand-name { font-family: var(--font-serif); font-size: 22px; color: #ffffff; line-height: 1.1; }
+    .footer-brand-name strong { color: #5EEAD4; font-weight: 600; }
+    .footer-brand-sub { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(213, 228, 223, 0.68); margin-top: 4px; }
+    .footer-desc { font-size: 13.6px; line-height: 1.65; color: rgba(213, 228, 223, 0.76); margin-bottom: 16px; }
+
+    .footer-contact { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+    .footer-contact a, .footer-contact span {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: rgba(255, 255, 255, 0.88); text-decoration: none;
+    }
+    .footer-contact a:hover { color: #5EEAD4; text-decoration: underline; }
+    .footer-contact svg { color: #5EEAD4; flex-shrink: 0; }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #5EEAD4;
+      margin: 0 0 15px;
+    }
+
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    .footer-links a { color: rgba(255, 255, 255, 0.84); text-decoration: none; transition: color 0.18s ease; }
+    .footer-links a:hover { color: #5EEAD4; }
+
+    .footer-notice { font-size: 13.2px; line-height: 1.65; color: rgba(213, 228, 223, 0.76); }
+    .footer-notice + .footer-notice { margin-top: 10px; }
+    .footer-notice a { color: #ffffff; text-underline-offset: 2px; }
+
+    .footer-compare {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 14px; font-size: 13.4px; font-weight: 600;
+      color: #F1D282; text-decoration: none;
+    }
     .footer-compare:hover { text-decoration: underline; }
 
+    .footer-bottom {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 12.6px;
+      color: rgba(213, 228, 223, 0.62);
+    }
+
     @media (max-width: 1040px) {
-      .services-grid, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .services-grid, .steps-grid, .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 860px) {
@@ -687,7 +794,7 @@
 
     @media (max-width: 640px) {
       .mobile-sticky-bar { display: flex; }
-      .site-footer { padding-bottom: 84px; }
+      .site-footer { padding: 48px 0 88px; }
     }
 
     @media (max-width: 560px) {
@@ -698,7 +805,7 @@
       .cta-row .btn { width: 100%; }
       .slot-chip { min-height: 40px; display: inline-flex; align-items: center; }
       .receipt-steps { grid-template-columns: minmax(0, 1fr); }
-      .services-grid, .steps-grid { grid-template-columns: minmax(0, 1fr); }
+      .services-grid, .steps-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
       .practitioner-card, .form-card, .info-panel { padding: 24px 20px; }
       .hours-list li { flex-direction: column; gap: 2px; }
     }
@@ -841,8 +948,8 @@
         <div class="conditions-grid">
           <div class="cond-card glow-card open reveal">
             <button class="cond-btn" type="button" aria-expanded="true">
-              <div><strong>Depression</strong><span>Persistent low mood, loss of interest, sleep &amp; energy changes</span></div>
-              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+              <div><strong>Depression</strong><span class="cond-sub">Persistent low mood, loss of interest, sleep &amp; energy changes</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
               Careful psychiatric assessment and evidence-based treatment planning tailored to your pace and daily life.
@@ -852,8 +959,8 @@
 
           <div class="cond-card glow-card reveal delay-1">
             <button class="cond-btn" type="button" aria-expanded="false">
-              <div><strong>Anxiety &amp; Panic Disorders</strong><span>Generalised anxiety, panic episodes, avoidance &amp; OCD</span></div>
-              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+              <div><strong>Anxiety &amp; Panic Disorders</strong><span class="cond-sub">Generalised anxiety, panic episodes, avoidance &amp; OCD</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
               Clear diagnostic guidance and measured psychiatric care aimed at restoring calm and day-to-day stability.
@@ -863,8 +970,8 @@
 
           <div class="cond-card glow-card reveal delay-2">
             <button class="cond-btn" type="button" aria-expanded="false">
-              <div><strong>Bipolar Disorder</strong><span>Diagnostic clarity, mood stabilisation &amp; long-term care</span></div>
-              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+              <div><strong>Bipolar Disorder</strong><span class="cond-sub">Diagnostic clarity, mood stabilisation &amp; long-term care</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
               Structured mood-stabilising care and consistent telehealth follow-up to support sustainable balance.
@@ -874,8 +981,8 @@
 
           <div class="cond-card glow-card reveal delay-3">
             <button class="cond-btn" type="button" aria-expanded="false">
-              <div><strong>Medication Review &amp; Continuity</strong><span>Treatment optimisation &amp; script renewals for existing patients</span></div>
-              <span class="cond-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></span>
+              <div><strong>Medication Review &amp; Continuity</strong><span class="cond-sub">Treatment optimisation &amp; script renewals for existing patients</span></div>
+              <span class="cond-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
             </button>
             <div class="cond-panel"><div class="cond-panel-inner"><div class="cond-body">
               Focused review of medication effectiveness, tolerability, and script continuity for established patients.
@@ -1078,26 +1185,72 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="../assets/dr-sheik-emblem-light.png" alt="" width="31" height="38">
-          <div>
-            <strong>PsychiatryHub</strong> &middot; Dr Muhammed Sheik
-            <div class="footer-sub">Medical Practitioner with a Special Interest in Psychiatry · Telehealth across South Africa</div>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/dr-sheik-emblem-light.png" alt="" width="34" height="42">
+            <div>
+              <div class="footer-brand-name">Psychiatry<strong>Hub</strong></div>
+              <div class="footer-brand-sub">Dr Muhammed Sheik · Psychiatry</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Calm, private psychiatric telehealth consultations across South Africa led by Dr Muhammed Sheik &mdash; Medical Practitioner with a Special Interest in Psychiatry.
+          </p>
+          <div class="footer-contact">
+            <a href="https://wa.me/27670981706" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              WhatsApp: 067 098 1706
+            </a>
+            <a href="mailto:info@psychiatryhub.org">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              info@psychiatryhub.org
+            </a>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Johannesburg · Telehealth across South Africa
+            </span>
           </div>
         </div>
-        <div class="footer-sub">
-          WhatsApp: <a href="https://wa.me/27670981706" target="_blank" rel="noopener noreferrer">067 098 1706</a> &middot; Email: <a href="mailto:info@psychiatryhub.org">info@psychiatryhub.org</a>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#services">Clinical Services</a></li>
+            <li><a href="#how">How Booking Works</a></li>
+            <li><a href="#faq">Common Questions</a></li>
+            <li><a href="#hours">Consultation Hours</a></li>
+            <li><a href="#request">Request Appointment</a></li>
+          </ul>
         </div>
-        <a class="footer-compare" href="../existing-design/">Compare with Existing Airo Design &rarr;</a>
+
+        <div class="footer-col">
+          <h4>Forms &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#request" data-legal="popi">POPI Act Consent</a></li>
+            <li><a href="#request" data-legal="telehealth">Telehealth Consent</a></li>
+            <li><a href="#request" data-legal="indemnity">Indemnity &amp; Liability</a></li>
+            <li><a href="#request" data-legal="privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Important Notice</h4>
+          <p class="footer-notice">
+            This website is for informational purposes only and is not an emergency service. In a mental health crisis, call <a href="tel:112">112</a> or SADAG <a href="tel:0800567567">0800 567 567</a> immediately.
+          </p>
+          <p class="footer-notice">
+            Homepage design preview. Final biography, HPCSA/practice registration details, and legal pages will be confirmed before launch.
+          </p>
+          <a class="footer-compare" href="../existing-design/">Compare with Existing Airo Design &rarr;</a>
+        </div>
       </div>
-      <div>
-        <div>&copy; 2027 Dr Muhammed Sheik · psychiatryhub.org</div>
-        <div class="footer-sub">
-          <a href="#request" data-legal="popi">POPIA Consent</a> &middot; <a href="#request" data-legal="telehealth">Telehealth Consent</a> &middot; <a href="#request" data-legal="privacy">Privacy Policy</a>
-        </div>
-        <div class="footer-sub">Design preview only. Not an emergency service: in a crisis call <a href="tel:112">112</a> or SADAG <a href="tel:0800567567">0800 567 567</a>.</div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2027 Dr Muhammed Sheik · psychiatryhub.org. All rights reserved.</span>
+        <span>MBChB (Stellenbosch) · FC Psych (SA) · MMed (Wits)</span>
       </div>
     </div>
   </footer>
