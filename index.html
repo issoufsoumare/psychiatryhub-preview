@@ -5,141 +5,195 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Homepage Previews for Dr Muhammed Sheik — psychiatryhub.org</title>
-  <meta name="description" content="Compare Option A (Existing Airo Design Rebuilt) and Option B (Fresh PsychiatryHub Design) — both responsive and tailored to your telehealth workflow.">
+  <meta name="description" content="Compare Option A (Existing Airo Design Rebuilt) and Option B (Fresh PsychiatryHub Design) — featuring your authentic logo mark and telehealth workflow.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Homepage Previews — Dr Muhammed Sheik (psychiatryhub.org)">
-  <meta property="og:description" content="Two responsive homepage options prepared around your telehealth, PracProof, Bob Pay, and Google Meet workflow.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233D5A47'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23C8A64B'%3E%CF%88%3C/text%3E%3C/svg%3E">
+  <meta property="og:description" content="Two premium responsive homepage options built with your authentic logo mark and PracProof / Bob Pay / Google Meet workflow.">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400..700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #F9F6F1;
       --card: #FFFFFF;
       --surface: #F0ECE4;
       --green: #3D5A47;
+      --green-deep: #253A2D;
       --teal: #0F766E;
       --gold: #C8A64B;
+      --gold-light: #DFC373;
       --ink: #151B17;
       --ink-soft: #525C56;
       --border: #DDD7CB;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { overflow-x: clip; }
     body {
       margin: 0;
       font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     h1, h2, h3 {
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 500;
       margin: 0;
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     p { margin: 0; }
+    img { display: block; max-width: 100%; }
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 24px;
     }
 
     header {
-      background: var(--green);
+      position: relative;
+      background: linear-gradient(150deg, #42614D 0%, #344E3D 55%, #263B2E 100%);
       color: #ffffff;
-      padding: 52px 0 48px;
+      padding: 52px 0 54px;
+      overflow: hidden;
     }
 
-    .kicker {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
+    header::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      opacity: 0.2;
+      background: radial-gradient(circle, var(--gold) 0%, transparent 68%);
+      pointer-events: none;
     }
+
+    .header-brand {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 24px;
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .header-brand img { height: 34px; width: auto; }
+    .header-brand-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .header-brand-text strong { color: var(--gold-light); }
 
     header h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
-      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      margin-bottom: 14px;
     }
 
     header p {
-      font-size: 15.5px;
-      color: rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 2;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.82);
       max-width: 660px;
     }
 
-    main { padding: 44px 0 64px; }
+    main { padding: 48px 0 68px; }
 
     .options-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 26px;
     }
 
     .option-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 30px -12px rgba(21, 27, 23, 0.1);
+      box-shadow: 0 14px 36px -14px rgba(21, 27, 23, 0.12);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.25s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px -16px rgba(21, 27, 23, 0.18);
+      border-color: rgba(61, 90, 71, 0.36);
     }
 
     .swatch-bar {
-      padding: 24px 26px;
+      padding: 26px 28px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .swatch-a {
-      background: linear-gradient(135deg, #3D5A47 0%, #2D4536 100%);
+      background: linear-gradient(145deg, #3D5A47 0%, #2A4032 100%);
       color: #ffffff;
     }
 
     .swatch-b {
-      background: linear-gradient(135deg, #F4FAF8 0%, #E3F0EB 100%);
-      color: #152D29;
+      background: linear-gradient(145deg, #F5FAF8 0%, #E3F0EB 100%);
+      color: #132A26;
       border-bottom: 1px solid #D4E3DD;
+    }
+
+    .mini-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 4px;
+    }
+    .mini-lockup img { height: 28px; width: auto; }
+    .mini-lockup span {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
     }
 
     .option-label {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      opacity: 0.85;
     }
 
-    .swatch-a .option-label { color: var(--gold); opacity: 1; }
-    .swatch-b .option-label { color: var(--teal); opacity: 1; }
+    .swatch-a .option-label { color: var(--gold-light); }
+    .swatch-b .option-label { color: var(--teal); }
 
     .swatch-bar h2 { font-size: 24px; }
-    .swatch-sub { font-size: 13.5px; opacity: 0.82; }
+    .swatch-sub { font-size: 13.8px; opacity: 0.84; }
 
     .option-body {
-      padding: 24px 26px 26px;
+      padding: 26px 28px 28px;
       display: flex;
       flex-direction: column;
       flex: 1;
       gap: 16px;
     }
 
-    .option-body p {
-      font-size: 14.5px;
-      color: var(--ink-soft);
-    }
+    .option-body p { font-size: 14.6px; color: var(--ink-soft); }
 
     .bullets {
       list-style: none;
@@ -147,7 +201,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       font-size: 13.8px;
       color: var(--ink);
     }
@@ -165,36 +219,33 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
-      border-radius: 6px;
+      padding: 14px 20px;
+      border-radius: 7px;
       text-decoration: none;
-      font-size: 14.5px;
+      font-size: 14.8px;
       font-weight: 600;
-      transition: opacity 0.2s ease;
+      transition: transform 0.2s var(--ease), opacity 0.2s ease;
     }
 
-    .btn-open:hover { opacity: 0.9; }
-    .btn-a { background: var(--gold); color: #24231E; }
-    .btn-b { background: var(--teal); color: #ffffff; }
+    .btn-open:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-a { background: linear-gradient(180deg, #D1B158 0%, #C29F40 100%); color: #1F1E19; }
+    .btn-b { background: linear-gradient(180deg, #12847B 0%, #0E6E66 100%); color: #ffffff; }
 
     .included-box {
-      margin-top: 32px;
+      margin-top: 34px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 26px 28px;
+      border-radius: 14px;
+      padding: 28px 30px;
     }
 
-    .included-box h3 {
-      font-size: 21px;
-      margin-bottom: 14px;
-    }
+    .included-box h3 { font-size: 22px; margin-bottom: 16px; }
 
     .included-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 28px;
-      font-size: 14px;
+      gap: 12px 30px;
+      font-size: 14.2px;
       color: var(--ink-soft);
     }
 
@@ -202,27 +253,35 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 22px 0 36px;
+      padding: 24px 0 38px;
       font-size: 13px;
       color: var(--ink-soft);
       text-align: center;
     }
 
-    @media (max-width: 760px) {
-      header { padding: 38px 0 34px; }
-      main { padding: 28px 0 48px; }
+    @media (max-width: 780px) {
+      header { padding: 38px 0 40px; }
+      main { padding: 30px 0 50px; }
       .options-grid,
       .included-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 0 18px; }
+      .swatch-bar, .option-body, .included-box { padding: 22px 20px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container">
-      <div class="kicker">Prepared for Dr Muhammed Sheik · psychiatryhub.org</div>
+      <div class="header-brand">
+        <img src="./assets/dr-sheik-emblem-light.png" alt="Dr M. Sheik emblem">
+        <span class="header-brand-text">Prepared for <strong>Dr Muhammed Sheik</strong> &middot; psychiatryhub.org</span>
+      </div>
       <h1>Homepage Design Previews</h1>
       <p>
-        Two fully responsive homepage previews built around your exact telehealth workflow, hours, policies, and current title &mdash; ready to compare on mobile, tablet, and desktop.
+        Two bespoke, fully responsive homepage options featuring your authentic botanical emblem and built around your exact telehealth workflow, hours, policies, and current title.
       </p>
     </div>
   </header>
@@ -232,18 +291,22 @@
       <div class="options-grid">
         <article class="option-card">
           <div class="swatch-bar swatch-a">
+            <div class="mini-lockup">
+              <img src="./assets/dr-sheik-emblem-light.png" alt="">
+              <span>Dr M. Sheik</span>
+            </div>
             <span class="option-label">Option A · Existing Design Rebuilt</span>
-            <h2>Dr M. Sheik — Classic Sage &amp; Gold</h2>
-            <p class="swatch-sub">Faithful to your GoDaddy Airo palette, editorial typography, and section flow.</p>
+            <h2>Classic Sage, Cream &amp; Gold</h2>
+            <p class="swatch-sub">Faithful to your GoDaddy Airo aesthetic with elevated editorial typography and micro-interactions.</p>
           </div>
           <div class="option-body">
             <p>
-              Rebuilds your existing Airo aesthetic cleanly from scratch for Hostinger &mdash; keeping the deep forest green, warm cream, gold accents, &psi; emblem, and full section rhythm while updating every clinical detail.
+              Rebuilds your Airo design from the ground up for Hostinger &mdash; using your exact emblem with the corrected title, ambient hero glow &amp; orbital &psi; ring, expandable condition insights, SAST live hours, and FAQ.
             </p>
             <ul class="bullets">
-              <li>Exact sage green, warm cream, sand, and gold visual identity</li>
-              <li>Responsive header, mobile menu drawer, and clean mobile stacking</li>
-              <li>Interactive appointment-request confirmation preview (PracProof &rarr; Bob Pay &rarr; Google Meet)</li>
+              <li>Your exact botanical logo mark with corrected title wording</li>
+              <li>Interactive condition accordions, FAQ, and smooth mobile drawer</li>
+              <li>Interactive booking-flow preview (PracProof &rarr; Bob Pay &rarr; Google Meet)</li>
             </ul>
             <a class="btn-open btn-a" href="./existing-design/">Open Option A Preview &rarr;</a>
           </div>
@@ -251,18 +314,22 @@
 
         <article class="option-card">
           <div class="swatch-bar swatch-b">
+            <div class="mini-lockup">
+              <img src="./assets/dr-sheik-emblem.png" alt="">
+              <span>PsychiatryHub</span>
+            </div>
             <span class="option-label">Option B · Fresh Design</span>
-            <h2>PsychiatryHub — Modern Clinical Teal</h2>
-            <p class="swatch-sub">A light, contemporary telehealth layout designed for effortless patient booking.</p>
+            <h2>Modern Clinical Teal &amp; Sage</h2>
+            <p class="swatch-sub">A bright, contemporary telehealth layout uniting your personal emblem with PsychiatryHub.</p>
           </div>
           <div class="option-body">
             <p>
-              A fresh, streamlined layout anchored around PsychiatryHub &mdash; highlighting telehealth convenience, practitioner credentials, services, and the 4-step confirmation workflow right above the fold.
+              A streamlined clinical layout placing telehealth access, your practitioner card, core services, 4-step confirmation workflow, live SAST schedule, and FAQ front and centre.
             </p>
             <ul class="bullets">
+              <li>Your authentic botanical emblem paired with PsychiatryHub branding</li>
               <li>Calm white, soft sage, warm sand, and deep teal palette</li>
-              <li>Immediate practitioner card and clear 4-step booking timeline</li>
-              <li>Prominent top South African crisis helpline strip &amp; mobile-first layout</li>
+              <li>Prominent top SA crisis strip, interactive request chips &amp; zero mobile overflow</li>
             </ul>
             <a class="btn-open btn-b" href="./fresh-design/">Open Option B Preview &rarr;</a>
           </div>
@@ -272,11 +339,11 @@
       <section class="included-box" aria-label="Details aligned across both previews">
         <h3>Aligned Across Both Previews</h3>
         <div class="included-grid">
-          <div><strong>Correct Title &amp; Qualifications:</strong> Medical Practitioner with a Special Interest in Psychiatry · MBChB (Stellenbosch) · FC Psych (SA) · MMed (Wits).</div>
+          <div><strong>Authentic Logo &amp; Corrected Title:</strong> Your exact botanical profile emblem paired with Medical Practitioner · Psychiatry and MBChB (Stellenbosch) · FC Psych (SA) · MMed (Wits).</div>
           <div><strong>PracProof Master Diary:</strong> Appointment requests are confirmed personally in PracProof before payment so slots never clash.</div>
-          <div><strong>Bob Pay &amp; Google Meet:</strong> Fees stay hidden until the booking/payment stage; slot held up to 2 hours; Google Meet link emailed after payment.</div>
+          <div><strong>Bob Pay &amp; Google Meet:</strong> Fees remain hidden until the booking/payment stage; slot held up to 2 hours; Google Meet link emailed after payment.</div>
           <div><strong>Hours &amp; Policies:</strong> Mon/Tue/Thu/Fri 16:00&ndash;21:00, Wed 13:00&ndash;21:00, weekends/holidays 08:00&ndash;21:00; 6h notice; 10-min buffer; 48h/24h refund policy.</div>
-          <div><strong>Privacy &amp; Compliance Ready:</strong> Basic contact details only (no clinical history via web form); POPIA, Telehealth, and Privacy pages included in launch build.</div>
+          <div><strong>Privacy &amp; Compliance Ready:</strong> Basic contact details only (no clinical history via web form); POPIA, Telehealth, and Privacy pages included at launch.</div>
           <div><strong>No Placeholder Fiction:</strong> WhatsApp 067 098 1706 and info@psychiatryhub.org ready; final biography, HPCSA/practice numbers, and photos added on approval.</div>
         </div>
       </section>
